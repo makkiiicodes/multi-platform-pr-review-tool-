@@ -1,0 +1,103 @@
+# Multi-Platform PR Review Tool Configuration
+
+# Git Server Configurations
+servers:
+  - name: "GitHub"
+    type: "github"
+    base_url: "https://api.github.com"
+    api_version: "v3"
+    token_env_var: "GITHUB_TOKEN"
+    default_branch: "main"
+    rate_limit: 5000
+
+  - name: "GitLab"
+    type: "gitlab"
+    base_url: "https://gitlab.com/api/v4"
+    api_version: "v4"
+    token_env_var: "GITLAB_TOKEN"
+    default_branch: "main"
+    rate_limit: 2000
+
+  - name: "Bitbucket"
+    type: "bitbucket"
+    base_url: "https://api.bitbucket.org/2.0"
+    api_version: "2.0"
+    token_env_var: "BITBUCKET_TOKEN"
+    default_branch: "main"
+    rate_limit: 1000
+
+# Quality Gate Configuration
+quality_gate:
+  min_overall_score: 70.0
+  max_critical_issues: 0
+  max_high_issues: 2
+  max_medium_issues: 10
+  max_low_issues: 50
+  require_security_review: true
+  min_security_score: 80.0
+  require_performance_review: false
+  min_performance_score: 60.0
+  custom_rules:
+    - name: "No TODO comments"
+      type: "maintainability"
+      pattern: "TODO|FIXME|HACK"
+      severity: "medium"
+    - name: "Function length limit"
+      type: "maintainability"
+      max_lines: 50
+      severity: "low"
+
+# LLM Configuration
+llm:
+  model_name: "mistral"
+  temperature: 0.7
+  max_tokens: 4000
+  timeout: 30
+  retry_attempts: 3
+  custom_prompts:
+    security_review: |
+      Focus on security vulnerabilities, authentication issues, 
+      and data protection concerns. Pay special attention to:
+      - SQL injection vulnerabilities
+      - XSS attacks
+      - Authentication bypass
+      - Data exposure
+    performance_review: |
+      Analyze code for performance bottlenecks and optimization opportunities:
+      - Algorithm efficiency
+      - Memory usage
+      - Database queries
+      - Network requests
+      - Caching strategies
+
+# CI/CD Integration Configuration
+cicd:
+  platform: "github_actions"
+  enabled: true
+  auto_comment: true
+  block_merge: false
+  notification_channels:
+    - "slack"
+    - "email"
+  custom_workflows:
+    github_actions: ".github/workflows/pr-review.yml"
+    gitlab_ci: ".gitlab-ci.yml"
+    jenkins: "Jenkinsfile"
+
+# Application Configuration
+app:
+  logging_level: "INFO"
+  debug_mode: false
+  cache_enabled: true
+  cache_ttl: 3600
+  max_file_size: 1048576  # 1MB
+  supported_file_types:
+    - "py"
+    - "js"
+    - "ts"
+    - "java"
+    - "go"
+    - "rs"
+    - "cpp"
+    - "c"
+    - "cs"

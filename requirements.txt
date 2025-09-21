@@ -1,0 +1,29 @@
+# Multi-Platform Pull Request Review Tool Dependencies
+# Python 3.12 compatible
+
+# Web framework
+fastapi==0.104.1
+
+# ASGI server
+uvicorn[standard]==0.24.0
+
+# HTTP client for API calls
+requests==2.31.0
+
+# Ollama Python client
+ollama==0.1.7
+
+# Configuration management
+pyyaml==6.0.2
+python-dotenv==1.0.0
+
+# Additional dependencies for production
+python-multipart==0.0.6
+
+# Development dependencies (optional)
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.25.2
+
+# CI/CD integration dependencies
+jinja2==3.1.2
